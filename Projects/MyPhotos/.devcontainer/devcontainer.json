@@ -1,0 +1,75 @@
+{
+  "name": "MyPhotos Development",
+  "dockerComposeFile": "../infra/docker-compose.yml",
+  "service": "postgres",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "bradlc.vscode-tailwindcss",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-eslint",
+        "prisma.prisma",
+        "ms-vscode.vscode-json",
+        "ms-vscode.vscode-docker",
+        "ms-vscode.remote-containers",
+        "ms-vscode.vscode-git",
+        "ms-vscode.vscode-github",
+        "ms-vscode.vscode-markdown",
+        "ms-vscode.vscode-yaml",
+        "ms-vscode.vscode-todo-highlight",
+        "ms-vscode.vscode-json",
+        "ms-vscode.vscode-json",
+        "ms-vscode.vscode-json"
+      ],
+      "settings": {
+        "typescript.preferences.importModuleSpecifier": "relative",
+        "typescript.suggest.autoImports": true,
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": true
+        },
+        "tailwindCSS.includeLanguages": {
+          "typescript": "javascript",
+          "typescriptreact": "javascript"
+        },
+        "tailwindCSS.experimental.classRegex": [
+          ["cn\\(([^)]*)\\)", "([^)]*)"],
+          ["clsx\\(([^)]*)\\)", "([^)]*)"]
+        ]
+      }
+    }
+  },
+  "forwardPorts": [3000, 5432, 6379, 7700, 9000, 9001, 8080],
+  "portsAttributes": {
+    "3000": {
+      "label": "MyPhotos Web App",
+      "onAutoForward": "openBrowser"
+    },
+    "5432": {
+      "label": "PostgreSQL Database"
+    },
+    "6379": {
+      "label": "Redis Cache"
+    },
+    "7700": {
+      "label": "Meilisearch"
+    },
+    "9000": {
+      "label": "MinIO API"
+    },
+    "9001": {
+      "label": "MinIO Console",
+      "onAutoForward": "openBrowser"
+    },
+    "8080": {
+      "label": "Adminer Database Manager",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "npm install && npm run db:generate",
+  "postStartCommand": "npm run docker:up",
+  "shutdownAction": "stopCompose"
+}
