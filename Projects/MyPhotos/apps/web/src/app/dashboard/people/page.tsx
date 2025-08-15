@@ -172,62 +172,8 @@ export default function PeoplePage() {
   }, [])
 
   const loadMockData = useCallback(() => {
-    const mockPeople: Person[] = [
-      {
-        id: 'person-1',
-        name: 'John Doe',
-        faces: [
-          {
-            id: 'face-1',
-            confidence: 0.95,
-            attributes: {
-              age: 32,
-              gender: 'male',
-              emotion: 'happy',
-              glasses: false,
-              smile: 0.8
-            }
-          }
-        ],
-        photos: ['photo-1', 'photo-2', 'photo-3'],
-        confidence: 0.95,
-        metadata: {
-          firstSeen: new Date('2024-01-01'),
-          lastSeen: new Date('2024-08-12'),
-          totalPhotos: 3,
-          favoriteLocations: ['San Francisco', 'New York'],
-          commonTags: ['portrait', 'family', 'vacation']
-        }
-      },
-      {
-        id: 'person-2',
-        name: 'Jane Smith',
-        faces: [
-          {
-            id: 'face-2',
-            confidence: 0.92,
-            attributes: {
-              age: 28,
-              gender: 'female',
-              emotion: 'neutral',
-              glasses: true,
-              smile: 0.6
-            }
-          }
-        ],
-        photos: ['photo-4', 'photo-5'],
-        confidence: 0.92,
-        metadata: {
-          firstSeen: new Date('2024-02-15'),
-          lastSeen: new Date('2024-08-10'),
-          totalPhotos: 2,
-          favoriteLocations: ['Los Angeles'],
-          commonTags: ['portrait', 'professional']
-        }
-      }
-    ]
-
-    setPeople(mockPeople)
+    // Keep clean state - no fallback mock data for production
+    setPeople([])
   }, [])
 
   const handleSearch = useCallback((query: string) => {
@@ -355,14 +301,15 @@ export default function PeoplePage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Header */}
+        {/* Modern Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-              People
+          <div className="space-y-2">
+            <h1 className="text-4xl md:text-5xl font-bold text-gradient pulse-glow">
+              👥 People
             </h1>
-            <p className="text-gray-600 dark:text-gray-300">
-              Manage and organize photos by the people in them
+            <div className="h-1 w-16 bg-gradient-primary rounded-full"></div>
+            <p className="text-lg text-muted-foreground mt-4">
+              AI-powered face recognition ✨
             </p>
           </div>
           <div className="flex items-center space-x-3 mt-4 sm:mt-0">
@@ -617,11 +564,105 @@ export default function PeoplePage() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12">
-            <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-500 dark:text-gray-400">
-              {searchQuery ? 'No people found matching your search.' : 'No people found. Start by adding some people to your collection.'}
-            </p>
+          <div className="text-center py-16 px-6 space-y-8">
+            {/* Animated background */}
+            <div className="relative">
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-accent opacity-10 rounded-full blur-3xl animate-pulse"></div>
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-primary opacity-20 rounded-full blur-2xl animate-pulse delay-1000"></div>
+              
+              {/* Icon with glass effect */}
+              <div className="relative z-10 glass card-glow w-32 h-32 mx-auto rounded-3xl flex items-center justify-center mb-8">
+                <div className="p-6 bg-gradient-accent rounded-2xl">
+                  <Users className="h-12 w-12 text-white" />
+                </div>
+              </div>
+            </div>
+            
+            {/* Conditional content based on search */}
+            {searchQuery ? (
+              <div className="space-y-4">
+                <h3 className="text-3xl font-bold text-gradient">
+                  🔍 No matches found
+                </h3>
+                <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+                  No people match "{searchQuery}". Try a different search term or add more people to your collection.
+                </p>
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="glass neon-border px-6 py-3 rounded-2xl font-bold text-foreground hover-lift transition-all duration-300 group"
+                >
+                  <span className="flex items-center">
+                    <X className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform duration-300" />
+                    Clear Search
+                  </span>
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-8">
+                {/* Empty state content */}
+                <div className="space-y-4">
+                  <h3 className="text-4xl font-bold text-gradient pulse-glow">
+                    🤖 AI Face Recognition
+                  </h3>
+                  <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    Upload photos with people and let our AI automatically detect and organize faces! ✨ 
+                    Smart tagging makes finding photos super easy.
+                  </p>
+                  <div className="flex items-center justify-center space-x-2 mt-4">
+                    <div className="w-2 h-2 bg-gradient-accent rounded-full animate-pulse"></div>
+                    <span className="text-sm text-muted-foreground font-medium">Coming soon: Auto-detection! 🚀</span>
+                    <div className="w-2 h-2 bg-gradient-accent rounded-full animate-pulse"></div>
+                  </div>
+                </div>
+                
+                {/* Action buttons */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
+                  <button
+                    onClick={() => setShowAddPersonModal(true)}
+                    className="btn-accent text-lg font-bold px-8 py-4 relative overflow-hidden group"
+                  >
+                    <span className="relative z-10 flex items-center">
+                      <Plus className="h-5 w-5 mr-2" />
+                      👤 Add Person
+                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                  </button>
+                  
+                  <button
+                    onClick={() => window.location.href = '/dashboard/import'}
+                    className="glass neon-border px-8 py-4 rounded-2xl font-bold text-foreground hover-lift transition-all duration-300 group"
+                  >
+                    <span className="flex items-center">
+                      <Camera className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform duration-300" />
+                      📸 Upload Photos
+                    </span>
+                  </button>
+                </div>
+                
+                {/* Feature highlights */}
+                <div className="glass rounded-3xl p-6 mt-12 max-w-2xl mx-auto">
+                  <h4 className="text-lg font-bold text-gradient mb-4">🔥 Smart Features</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted-foreground">
+                    <div className="flex items-start space-x-2">
+                      <span className="text-gradient font-bold">🤖</span>
+                      <span>AI-powered face detection & recognition</span>
+                    </div>
+                    <div className="flex items-start space-x-2">
+                      <span className="text-gradient font-bold">📊</span>
+                      <span>Confidence scoring for accurate results</span>
+                    </div>
+                    <div className="flex items-start space-x-2">
+                      <span className="text-gradient font-bold">🔍</span>
+                      <span>Advanced search & filtering options</span>
+                    </div>
+                    <div className="flex items-start space-x-2">
+                      <span className="text-gradient font-bold">🏷️</span>
+                      <span>Auto-tagging by person across photos</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
 

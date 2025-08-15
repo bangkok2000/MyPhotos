@@ -147,6 +147,20 @@ export class ExifExtractor {
   }
 
   /**
+   * Extract metadata from buffer (alias for extractExif for compatibility)
+   */
+  async extractMetadata(buffer: Buffer): Promise<ExifData | null> {
+    try {
+      // Create a mock File object from buffer for compatibility
+      const file = new File([buffer.buffer as ArrayBuffer], 'temp.jpg', { type: 'image/jpeg' })
+      return await this.extractExif(file)
+    } catch (error) {
+      console.error('Failed to extract metadata:', error)
+      return null
+    }
+  }
+
+  /**
    * Extract basic image dimensions without full EXIF parsing
    */
   async extractDimensions(file: File): Promise<{ width: number; height: number } | null> {

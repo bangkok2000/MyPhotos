@@ -140,77 +140,84 @@ export default function DashboardPage() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
-        {/* Header */}
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-            Dashboard
-          </h1>
-          <p className="text-gray-600 dark:text-gray-300">
-            Welcome back! Here's what's happening with your photos.
+      <div className="space-y-8 p-6">
+        {/* Animated Header */}
+        <div className="text-center space-y-4 stagger-animation">
+          <div>
+            <h1 className="text-4xl md:text-6xl font-bold text-gradient pulse-glow">
+              ✨ Dashboard
+            </h1>
+            <div className="mt-2 h-1 w-32 mx-auto bg-gradient-primary rounded-full"></div>
+          </div>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Welcome back, creator! 🚀 Your digital memories are looking absolutely amazing today.
           </p>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-            <div className="flex items-center">
-              <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
-                <Image className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+        {/* Vibrant Stats Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-animation">
+          <div className="glass card-glow hover-lift p-6 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+            <div className="relative z-10 flex items-center space-x-4">
+              <div className="p-4 bg-gradient-primary rounded-2xl shadow-lg">
+                <Image className="h-8 w-8 text-white" />
               </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
                   Total Photos
                 </p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {stats.totalPhotos}
+                <p className="text-3xl font-bold text-foreground mt-1">
+                  {stats.totalPhotos.toLocaleString()}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-            <div className="flex items-center">
-              <div className="p-2 bg-green-100 dark:bg-green-900 rounded-lg">
-                <FolderOpen className="h-6 w-6 text-green-600 dark:text-green-400" />
+          <div className="glass card-glow hover-lift p-6 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-secondary opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+            <div className="relative z-10 flex items-center space-x-4">
+              <div className="p-4 bg-gradient-secondary rounded-2xl shadow-lg">
+                <FolderOpen className="h-8 w-8 text-white" />
               </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
                   Albums
                 </p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                <p className="text-3xl font-bold text-foreground mt-1">
                   {stats.totalAlbums}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-            <div className="flex items-center">
-              <div className="p-2 bg-purple-100 dark:bg-purple-900 rounded-lg">
-                <Users className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+          <div className="glass card-glow hover-lift p-6 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-accent opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+            <div className="relative z-10 flex items-center space-x-4">
+              <div className="p-4 bg-gradient-accent rounded-2xl shadow-lg">
+                <Users className="h-8 w-8 text-white" />
               </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
                   Tags
                 </p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                <p className="text-3xl font-bold text-foreground mt-1">
                   {stats.totalTags}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-            <div className="flex items-center">
-              <div className="p-2 bg-orange-100 dark:bg-orange-900 rounded-lg">
-                <TrendingUp className="h-6 w-6 text-orange-600 dark:text-orange-400" />
+          <div className="glass card-glow hover-lift p-6 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+            <div className="relative z-10 flex items-center space-x-4">
+              <div className="p-4 bg-gradient-primary rounded-2xl shadow-lg float">
+                <TrendingUp className="h-8 w-8 text-white" />
               </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                  Storage Used
+              <div>
+                <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+                  Storage
                 </p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                <p className="text-3xl font-bold text-foreground mt-1">
                   {stats.storageUsed}
                 </p>
               </div>
@@ -218,86 +225,119 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Quick Actions */}
-        <div>
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-            Quick Actions
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {quickActions.map((action) => (
+        {/* Trendy Quick Actions */}
+        <div className="space-y-6">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold text-gradient">
+              🎯 Quick Actions
+            </h2>
+            <p className="text-muted-foreground mt-2">Jump into your creative flow</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-animation">
+            {quickActions.map((action, index) => (
               <Link
                 key={action.name}
                 href={action.href}
-                className="block bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 transition-colors"
+                className="group block glass card-glow hover-lift p-6 relative overflow-hidden neon-border"
               >
-                <div className={`p-3 ${action.color} rounded-lg w-fit mb-4`}>
-                  <action.icon className="h-6 w-6 text-white" />
+                <div className="relative z-10">
+                  <div className={`p-4 ${action.color} rounded-2xl w-fit mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                    <action.icon className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="font-bold text-foreground mb-2 text-lg">
+                    {action.name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {action.description}
+                  </p>
                 </div>
-                <h3 className="font-medium text-gray-900 dark:text-white mb-2">
-                  {action.name}
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {action.description}
-                </p>
+                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-primary opacity-10 rounded-full blur-xl group-hover:opacity-20 transition-opacity duration-300"></div>
               </Link>
             ))}
           </div>
         </div>
 
-        {/* Recent Activity */}
-        <div>
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-            Recent Activity
-          </h2>
-          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-            {recentActivity.map((activity, index) => (
-              <div
-                key={index}
-                className={`flex items-center p-4 ${
-                  index !== recentActivity.length - 1
-                    ? 'border-b border-gray-200 dark:border-gray-700'
-                    : ''
-                }`}
-              >
-                <div className="p-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
-                  <activity.icon className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+        {/* Vibrant Recent Activity */}
+        <div className="space-y-6">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold text-gradient">
+              ⚡ Recent Activity
+            </h2>
+            <p className="text-muted-foreground mt-2">Your latest creative moments</p>
+          </div>
+          <div className="glass rounded-3xl p-6">
+            <div className="space-y-4 stagger-animation">
+              {recentActivity.map((activity, index) => (
+                <div
+                  key={index}
+                  className="flex items-center p-4 rounded-2xl glass hover-lift transition-all duration-300 group"
+                >
+                  <div className="p-3 bg-gradient-primary rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                    <activity.icon className="h-6 w-6 text-white" />
+                  </div>
+                  <div className="ml-4 flex-1">
+                    <p className="font-semibold text-foreground group-hover:text-gradient transition-all duration-300">
+                      {activity.message}
+                    </p>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {activity.time} ✨
+                    </p>
+                  </div>
+                  <div className="w-2 h-2 bg-gradient-primary rounded-full opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </div>
-                <div className="ml-4 flex-1">
-                  <p className="text-sm font-medium text-gray-900 dark:text-white">
-                    {activity.message}
-                  </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {activity.time}
-                  </p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Storage Progress */}
-        <div>
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-            Storage Usage
-          </h2>
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                {stats.storageUsed} used
-              </span>
-              <span className="text-sm text-gray-500 dark:text-gray-400">
-                {stats.storageTotal} total
-              </span>
+        {/* Epic Storage Progress */}
+        <div className="space-y-6">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold text-gradient">
+              💾 Storage Vibes
+            </h2>
+            <p className="text-muted-foreground mt-2">Your digital space overview</p>
+          </div>
+          <div className="glass rounded-3xl p-8 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-secondary opacity-5 rounded-full blur-3xl"></div>
+            <div className="relative z-10">
+              <div className="flex items-center justify-between mb-6">
+                <div className="space-y-1">
+                  <span className="text-2xl font-bold text-foreground">
+                    {stats.storageUsed}
+                  </span>
+                  <p className="text-sm text-muted-foreground">used</p>
+                </div>
+                <div className="text-right space-y-1">
+                  <span className="text-lg text-muted-foreground">
+                    / {stats.storageTotal}
+                  </span>
+                  <p className="text-sm text-muted-foreground">total</p>
+                </div>
+              </div>
+              
+              <div className="relative">
+                <div className="w-full bg-muted/30 rounded-full h-4 overflow-hidden">
+                  <div className="h-full bg-gradient-primary rounded-full transition-all duration-1000 ease-out relative overflow-hidden"
+                       style={{ width: '6.7%' }}>
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse"></div>
+                  </div>
+                </div>
+                <div className="absolute -top-8 left-[6.7%] transform -translate-x-1/2">
+                  <div className="bg-gradient-primary text-white px-3 py-1 rounded-full text-xs font-semibold pulse-glow">
+                    6.7%
+                  </div>
+                </div>
+              </div>
+              
+              <div className="mt-6 flex items-center justify-center space-x-2">
+                <div className="w-2 h-2 bg-gradient-primary rounded-full animate-pulse"></div>
+                <p className="text-sm text-muted-foreground font-medium">
+                  Plenty of space for more memories! 🚀
+                </p>
+                <div className="w-2 h-2 bg-gradient-primary rounded-full animate-pulse"></div>
+              </div>
             </div>
-            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-              <div 
-                className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                style={{ width: '6.7%' }}
-              />
-            </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-              6.7% of storage used
-            </p>
           </div>
         </div>
       </div>

@@ -97,81 +97,9 @@ export default function LibraryPage() {
         console.error('Error fetching data:', error)
         setError('Failed to load data. Using fallback data.')
         
-        // Fallback to mock data if API fails
-        setPhotos([
-          {
-            id: '1',
-            filename: 'nature-1.jpg',
-            takenAt: '2024-01-15',
-            fileSize: 2048576,
-            width: 4000,
-            height: 3000,
-            rating: 5,
-            tags: [{ name: 'nature' }, { name: 'landscape' }, { name: 'mountains' }],
-            thumbnailUrl: null,
-            previewUrl: null,
-            originalUrl: null,
-            albumIds: ['1'] // Mock: belongs to Nature Collection
-          },
-          {
-            id: '2',
-            filename: 'city-1.jpg',
-            takenAt: '2024-01-20',
-            fileSize: 1843200,
-            width: 4000,
-            height: 3000,
-            rating: 4,
-            tags: [{ name: 'city' }, { name: 'urban' }, { name: 'architecture' }],
-            thumbnailUrl: null,
-            previewUrl: null,
-            originalUrl: null,
-            albumIds: ['2'] // Mock: belongs to City Life
-          },
-          {
-            id: '3',
-            filename: 'portrait-1.jpg',
-            takenAt: '2024-01-25',
-            fileSize: 3145728,
-            width: 4000,
-            height: 3000,
-            rating: 5,
-            tags: [{ name: 'portrait' }, { name: 'people' }, { name: 'studio' }],
-            thumbnailUrl: null,
-            previewUrl: null,
-            originalUrl: null,
-            albumIds: ['3'] // Mock: belongs to Portraits
-          }
-        ])
-        
-        setAlbums([
-          {
-            id: '1',
-            title: 'Nature Collection',
-            description: 'Beautiful landscapes and wildlife photos',
-            isPublic: 1,
-            photoCount: 24,
-            createdAt: '2024-01-15',
-            updatedAt: '2024-01-20'
-          },
-          {
-            id: '2',
-            title: 'City Life',
-            description: 'Urban photography and street scenes',
-            isPublic: 0,
-            photoCount: 18,
-            createdAt: '2024-01-10',
-            updatedAt: '2024-01-18'
-          },
-          {
-            id: '3',
-            title: 'Portraits',
-            description: 'Professional portrait photography',
-            isPublic: 0,
-            photoCount: 12,
-            createdAt: '2024-01-05',
-            updatedAt: '2024-01-15'
-          }
-        ])
+        // Keep clean state - no fallback mock data for production
+        setPhotos([])
+        setAlbums([])
       } finally {
         setLoading(false)
       }
@@ -327,14 +255,15 @@ export default function LibraryPage() {
           </div>
         )}
 
-        {/* Header */}
+        {/* Modern Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-              Photo Library
+          <div className="space-y-2">
+            <h1 className="text-4xl md:text-5xl font-bold text-gradient pulse-glow">
+              📸 Photo Library
             </h1>
-            <p className="text-gray-600 dark:text-gray-300">
-              Browse and manage all your photos
+            <div className="h-1 w-24 bg-gradient-primary rounded-full"></div>
+            <p className="text-lg text-muted-foreground mt-4">
+              Your visual story collection ✨
             </p>
           </div>
           <div className="flex items-center space-x-3">
@@ -774,19 +703,83 @@ export default function LibraryPage() {
           </div>
         )}
 
-        {/* Empty State */}
+        {/* Gen Z Empty State */}
         {photos.length === 0 && (
-          <div className="text-center py-12">
-            <Image className="mx-auto h-12 w-12 text-gray-400" />
-            <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">No photos yet</h3>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              Get started by uploading your first photo.
-            </p>
-            <div className="mt-6">
-              <Button onClick={() => window.location.href = '/dashboard/import'}>
-                <Plus className="h-4 w-4 mr-2" />
-                Upload Photos
-              </Button>
+          <div className="text-center py-16 px-6 space-y-8">
+            {/* Animated background */}
+            <div className="relative">
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-primary opacity-10 rounded-full blur-3xl animate-pulse"></div>
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-secondary opacity-20 rounded-full blur-2xl animate-pulse delay-1000"></div>
+              
+              {/* Icon with glass effect */}
+              <div className="relative z-10 glass card-glow w-32 h-32 mx-auto rounded-3xl flex items-center justify-center mb-8">
+                <div className="p-6 bg-gradient-primary rounded-2xl">
+                  <Image className="h-12 w-12 text-white" />
+                </div>
+              </div>
+            </div>
+            
+            {/* Trendy heading */}
+            <div className="space-y-4">
+              <h3 className="text-4xl font-bold text-gradient pulse-glow">
+                📸 Your Canvas Awaits
+              </h3>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                Time to fill this space with your incredible memories! ✨ 
+                Your photo journey starts with just one upload.
+              </p>
+              <div className="flex items-center justify-center space-x-2 mt-4">
+                <div className="w-2 h-2 bg-gradient-primary rounded-full animate-pulse"></div>
+                <span className="text-sm text-muted-foreground font-medium">Ready to create magic?</span>
+                <div className="w-2 h-2 bg-gradient-primary rounded-full animate-pulse"></div>
+              </div>
+            </div>
+            
+            {/* Action buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
+              <button
+                onClick={() => window.location.href = '/dashboard/import'}
+                className="btn-primary text-lg font-bold px-8 py-4 relative overflow-hidden group"
+              >
+                <span className="relative z-10 flex items-center">
+                  <Upload className="h-5 w-5 mr-2" />
+                  🚀 Upload First Photo
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+              </button>
+              
+              <button
+                onClick={() => window.location.href = '/dashboard/albums'}
+                className="glass neon-border px-8 py-4 rounded-2xl font-bold text-foreground hover-lift transition-all duration-300 group"
+              >
+                <span className="flex items-center">
+                  <FolderOpen className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform duration-300" />
+                  ✨ Create Album
+                </span>
+              </button>
+            </div>
+            
+            {/* Fun tips */}
+            <div className="glass rounded-3xl p-6 mt-12 max-w-2xl mx-auto">
+              <h4 className="text-lg font-bold text-gradient mb-4">💡 Pro Tips</h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted-foreground">
+                <div className="flex items-start space-x-2">
+                  <span className="text-gradient font-bold">📱</span>
+                  <span>Drag & drop photos directly from your device</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <span className="text-gradient font-bold">🏷️</span>
+                  <span>Auto-tag photos with AI-powered recognition</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <span className="text-gradient font-bold">📂</span>
+                  <span>Organize into smart albums automatically</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <span className="text-gradient font-bold">🔒</span>
+                  <span>Your memories stay private & secure</span>
+                </div>
+              </div>
             </div>
           </div>
         )}

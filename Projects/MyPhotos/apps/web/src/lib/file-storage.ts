@@ -122,6 +122,64 @@ export class FileStorageManager {
   }
 
   /**
+   * Save file buffer to storage (alias for storeFile for compatibility)
+   */
+  async saveFile(buffer: Buffer, filename: string, userId: string): Promise<string> {
+    try {
+      // Create a mock File object from buffer for compatibility
+      const file = new File([buffer.buffer as ArrayBuffer], filename, { type: 'application/octet-stream' })
+      const result = await this.storeFile(file, userId)
+      return result.filePath
+    } catch (error) {
+      console.error('Failed to save file:', error)
+      throw error
+    }
+  }
+
+  /**
+   * Generate thumbnails for an image
+   */
+  async generateThumbnails(buffer: Buffer, filename: string, userId: string): Promise<{ thumbnail: string; preview: string }> {
+    try {
+      const now = new Date()
+      const year = now.getFullYear().toString()
+      const month = (now.getMonth() + 1).toString().padStart(2, '0')
+      const userDir = path.join(this.thumbnailsDir, userId, year, month)
+      const previewDir = path.join(this.previewsDir, userId, year, month)
+
+      await fs.mkdir(userDir, { recursive: true })
+      await fs.mkdir(previewDir, { recursive: true })
+
+      const ext = path.extname(filename)
+      const baseName = path.basename(filename, ext)
+
+      // Generate thumbnail (150x150)
+      const thumbnailName = `${baseName}_thumb.webp`
+      const thumbnailPath = path.join(userDir, thumbnailName)
+      await sharp(buffer)
+        .resize(150, 150, { fit: 'cover', position: 'center' })
+        .webp({ quality: 80 })
+        .toFile(thumbnailPath)
+
+      // Generate preview (800x600)
+      const previewName = `${baseName}_preview.webp`
+      const previewPath = path.join(previewDir, previewName)
+      await sharp(buffer)
+        .resize(800, 600, { fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 90 })
+        .toFile(previewPath)
+
+      return {
+        thumbnail: path.relative(process.cwd(), thumbnailPath),
+        preview: path.relative(process.cwd(), previewPath)
+      }
+    } catch (error) {
+      console.error('Failed to generate thumbnails:', error)
+      throw error
+    }
+  }
+
+  /**
    * Get file as buffer
    */
   async getFile(filePath: string): Promise<Buffer> {

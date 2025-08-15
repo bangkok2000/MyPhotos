@@ -226,9 +226,9 @@ export default function SettingsPage() {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                          name: formData.name,
-                          email: formData.email,
-                          bio: formData.bio
+                          name: user.username,
+                          email: user.email,
+                          bio: user.bio || ''
                         })
                       })
                       

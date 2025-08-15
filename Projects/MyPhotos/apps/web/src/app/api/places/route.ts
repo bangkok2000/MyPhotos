@@ -35,58 +35,8 @@ export async function GET(request: NextRequest) {
     const photos = await db.findPhotosByUserId(session.user.id)
     const photosWithGPS = photos.filter(photo => photo.latitude && photo.longitude)
     
-    // In a real implementation, this would cluster nearby photos into locations
-    // For now, we'll create mock location clusters
-    const mockClusters: LocationCluster[] = [
-      {
-        id: 'location-1',
-        name: 'Central Park',
-        coordinates: { lat: 40.7829, lng: -73.9654 },
-        photoCount: Math.floor(photosWithGPS.length * 0.3),
-        radius: 500,
-        photos: photosWithGPS.slice(0, 5).map(photo => ({
-          id: photo.id,
-          thumbnailUrl: (photo as any).thumbnailPath || '',
-          takenAt: photo.takenAt || photo.createdAt
-        })),
-        address: 'Central Park, New York, NY',
-        country: 'United States',
-        city: 'New York',
-        lastVisited: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
-      },
-      {
-        id: 'location-2',
-        name: 'Golden Gate Bridge',
-        coordinates: { lat: 37.8199, lng: -122.4783 },
-        photoCount: Math.floor(photosWithGPS.length * 0.25),
-        radius: 300,
-        photos: photosWithGPS.slice(5, 10).map(photo => ({
-          id: photo.id,
-          thumbnailUrl: (photo as any).thumbnailPath || '',
-          takenAt: photo.takenAt || photo.createdAt
-        })),
-        address: 'Golden Gate Bridge, San Francisco, CA',
-        country: 'United States',
-        city: 'San Francisco',
-        lastVisited: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString()
-      },
-      {
-        id: 'location-3',
-        name: 'Times Square',
-        coordinates: { lat: 40.7580, lng: -73.9855 },
-        photoCount: Math.floor(photosWithGPS.length * 0.2),
-        radius: 200,
-        photos: photosWithGPS.slice(10, 15).map(photo => ({
-          id: photo.id,
-          thumbnailUrl: (photo as any).thumbnailPath || '',
-          takenAt: photo.takenAt || photo.createdAt
-        })),
-        address: 'Times Square, New York, NY',
-        country: 'United States',
-        city: 'New York',
-        lastVisited: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
-      }
-    ]
+    // Clean state - no mock location clusters for production
+    const mockClusters: LocationCluster[] = []
 
     // Calculate statistics
     const stats = {

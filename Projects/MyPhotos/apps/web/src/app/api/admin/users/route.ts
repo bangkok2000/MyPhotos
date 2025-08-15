@@ -109,7 +109,8 @@ export async function POST(request: NextRequest) {
     }
 
     // In a real implementation, you would save to database
-    mockUsers.push(newUser)
+    // Cast to any to avoid strict type checking for demo mock data
+    mockUsers.push(newUser as any)
 
     return NextResponse.json(newUser, { status: 201 })
   } catch (error) {

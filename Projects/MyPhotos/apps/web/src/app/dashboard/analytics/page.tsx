@@ -94,96 +94,36 @@ export default function AnalyticsPage() {
         setAnalyticsData(data)
       } else {
         console.error('Failed to fetch analytics data')
-        // Fallback to mock data
+        // Keep clean state - no fallback mock data for production
         const mockData: AnalyticsData = {
-      overview: {
-        totalPhotos: 2847,
-        totalAlbums: 23,
-        totalStorage: 15.7,
-        monthlyGrowth: 12.5,
-        activeUsers: 8
-      },
-      photoStats: {
-        byMonth: [
-          { month: 'Jan', count: 156 },
-          { month: 'Feb', count: 189 },
-          { month: 'Mar', count: 234 },
-          { month: 'Apr', count: 267 },
-          { month: 'May', count: 298 },
-          { month: 'Jun', count: 312 },
-          { month: 'Jul', count: 345 },
-          { month: 'Aug', count: 378 }
-        ],
-        byDevice: [
-          { device: 'iPhone', count: 1245 },
-          { device: 'Canon EOS R5', count: 567 },
-          { device: 'Sony A7R IV', count: 423 },
-          { device: 'Samsung Galaxy', count: 234 },
-          { device: 'Other', count: 378 }
-        ],
-        byLocation: [
-          { location: 'New York', count: 456 },
-          { location: 'San Francisco', count: 389 },
-          { location: 'Hawaii', count: 234 },
-          { location: 'Paris', count: 189 },
-          { location: 'Tokyo', count: 156 }
-        ],
-        byTag: [
-          { tag: 'nature', count: 567 },
-          { tag: 'portrait', count: 423 },
-          { tag: 'landscape', count: 389 },
-          { tag: 'street', count: 234 },
-          { tag: 'architecture', count: 189 }
-        ]
-      },
-      engagement: {
-        views: 15420,
-        downloads: 3245,
-        shares: 1234,
-        comments: 567,
-        favorites: 892
-      },
-      aiInsights: [
-        {
-          id: '1',
-          type: 'trend',
-          title: 'Portrait Photography Surge',
-          description: 'Portrait photos have increased by 45% this month. Consider creating a dedicated portrait album.',
-          impact: 'high',
-          action: 'Create Portrait Album'
-        },
-        {
-          id: '2',
-          type: 'recommendation',
-          title: 'Storage Optimization',
-          description: 'You can save 2.3GB by converting 156 photos to HEIF format without quality loss.',
-          impact: 'medium',
-          action: 'Optimize Storage'
-        },
-        {
-          id: '3',
-          type: 'discovery',
-          title: 'Hidden Gems Found',
-          description: 'AI discovered 23 photos with high aesthetic scores that might be worth featuring.',
-          impact: 'low',
-          action: 'View Discovered Photos'
-        },
-        {
-          id: '4',
-          type: 'optimization',
-          title: 'Tag Consistency',
-          description: 'Standardizing your tagging system could improve search accuracy by 18%.',
-          impact: 'medium',
-          action: 'Review Tags'
+          overview: {
+            totalPhotos: 0,
+            totalAlbums: 0,
+            totalStorage: 0,
+            monthlyGrowth: 0,
+            activeUsers: 1
+          },
+          photoStats: {
+            byMonth: [],
+            byDevice: [],
+            byLocation: [],
+            byTag: []
+          },
+          engagement: {
+            views: 0,
+            downloads: 0,
+            shares: 0,
+            comments: 0,
+            favorites: 0
+          },
+          aiInsights: [],
+          performance: {
+            uploadSpeed: 0,
+            searchSpeed: 0,
+            storageEfficiency: 0,
+            userSatisfaction: 0
+          }
         }
-      ],
-      performance: {
-        uploadSpeed: 8.5,
-        searchSpeed: 0.3,
-        storageEfficiency: 87.2,
-        userSatisfaction: 4.6
-      }
-            }
         
         setAnalyticsData(mockData)
       }
@@ -384,17 +324,92 @@ export default function AnalyticsPage() {
     )
   }
 
-  if (!analyticsData) {
+  // Check if this is truly empty state (no data at all)
+  const hasNoData = !analyticsData || (
+    analyticsData.overview.totalPhotos === 0 &&
+    analyticsData.overview.totalAlbums === 0 &&
+    analyticsData.aiInsights.length === 0
+  )
+
+  if (hasNoData) {
     return (
       <DashboardLayout>
-        <div className="text-center py-12">
-          <BarChart3 className="mx-auto h-12 w-12 text-gray-400" />
-          <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">
-            No analytics data available
-          </h3>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Analytics will appear here once you start using the platform.
-          </p>
+        <div className="text-center py-16 px-6 space-y-8">
+          {/* Animated background */}
+          <div className="relative">
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-secondary opacity-10 rounded-full blur-3xl animate-pulse"></div>
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-accent opacity-20 rounded-full blur-2xl animate-pulse delay-1000"></div>
+            
+            {/* Icon with glass effect */}
+            <div className="relative z-10 glass card-glow w-32 h-32 mx-auto rounded-3xl flex items-center justify-center mb-8">
+              <div className="p-6 bg-gradient-secondary rounded-2xl">
+                <BarChart3 className="h-12 w-12 text-white" />
+              </div>
+            </div>
+          </div>
+          
+          {/* Content */}
+          <div className="space-y-4">
+            <h3 className="text-4xl font-bold text-gradient pulse-glow">
+              🚀 Analytics Loading...
+            </h3>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Your analytics dashboard will come to life as you upload photos and use features! ✨ 
+              Start your journey and watch the insights unfold.
+            </p>
+            <div className="flex items-center justify-center space-x-2 mt-4">
+              <div className="w-2 h-2 bg-gradient-secondary rounded-full animate-pulse"></div>
+              <span className="text-sm text-muted-foreground font-medium">Intelligence awaiting your content! 🤖</span>
+              <div className="w-2 h-2 bg-gradient-secondary rounded-full animate-pulse"></div>
+            </div>
+          </div>
+          
+          {/* Action buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
+            <button
+              onClick={() => window.location.href = '/dashboard/import'}
+              className="btn-secondary text-lg font-bold px-8 py-4 relative overflow-hidden group"
+            >
+              <span className="relative z-10 flex items-center">
+                <Camera className="h-5 w-5 mr-2" />
+                📸 Upload Photos
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+            </button>
+            
+            <button
+              onClick={() => window.location.href = '/dashboard/library'}
+              className="glass neon-border px-8 py-4 rounded-2xl font-bold text-foreground hover-lift transition-all duration-300 group"
+            >
+              <span className="flex items-center">
+                <Eye className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform duration-300" />
+                🖼️ View Library
+              </span>
+            </button>
+          </div>
+          
+          {/* Preview features */}
+          <div className="glass rounded-3xl p-6 mt-12 max-w-2xl mx-auto">
+            <h4 className="text-lg font-bold text-gradient mb-4">📊 Coming Analytics</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted-foreground">
+              <div className="flex items-start space-x-2">
+                <span className="text-gradient font-bold">🤖</span>
+                <span>AI-powered photo insights & recommendations</span>
+              </div>
+              <div className="flex items-start space-x-2">
+                <span className="text-gradient font-bold">📊</span>
+                <span>Upload patterns & growth analytics</span>
+              </div>
+              <div className="flex items-start space-x-2">
+                <span className="text-gradient font-bold">🗺️</span>
+                <span>Geographic photo distribution maps</span>
+              </div>
+              <div className="flex items-start space-x-2">
+                <span className="text-gradient font-bold">⚡</span>
+                <span>Performance metrics & optimization tips</span>
+              </div>
+            </div>
+          </div>
         </div>
       </DashboardLayout>
     )
@@ -403,14 +418,15 @@ export default function AnalyticsPage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Header */}
+        {/* Modern Header */}
         <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-              Analytics & Insights
+          <div className="space-y-2">
+            <h1 className="text-4xl md:text-5xl font-bold text-gradient pulse-glow">
+              📊 Analytics
             </h1>
-            <p className="text-gray-600 dark:text-gray-300">
-              AI-powered insights and comprehensive analytics for your photo collection
+            <div className="h-1 w-24 bg-gradient-primary rounded-full"></div>
+            <p className="text-lg text-muted-foreground mt-4">
+              AI-powered insights & photo analytics ✨
             </p>
           </div>
           <div className="flex items-center space-x-3">

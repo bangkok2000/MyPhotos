@@ -126,11 +126,11 @@ async function processUploadedFile(
       userId,
       takenAt: metadata.takenAt,
       exif: metadata.exif ? JSON.stringify(metadata.exif) : undefined,
-      latitude: metadata.latitude,
-      longitude: metadata.longitude,
+      latitude: metadata.latitude || undefined,
+      longitude: metadata.longitude || undefined,
       filePath,
-      thumbnailPath,
-      previewPath
+      thumbnailPath: thumbnailPath || undefined,
+      previewPath: previewPath || undefined
     })
 
     if (!photo.id) {
@@ -173,8 +173,8 @@ async function processUploadedFile(
       filename: file.name,
       photoId: photo.id,
       filePath,
-      thumbnailPath,
-      previewPath,
+      thumbnailPath: thumbnailPath || undefined,
+      previewPath: previewPath || undefined,
       metadata
     }
 

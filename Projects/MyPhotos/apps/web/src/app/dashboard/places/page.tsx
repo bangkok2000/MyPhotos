@@ -181,171 +181,17 @@ export default function PlacesPage() {
   }
 
   const loadMockData = () => {
-    const mockLocations: Location[] = [
-      {
-        id: 'loc-1',
-        name: 'Golden Gate Bridge',
-        coordinates: { latitude: 37.8199, longitude: -122.4783 },
-        address: {
-          city: 'San Francisco',
-          state: 'CA',
-          country: 'USA',
-          formatted: 'Golden Gate Bridge, San Francisco, CA, USA'
-        },
-        metadata: {
-          totalPhotos: 15,
-          firstVisit: new Date('2024-01-15'),
-          lastVisit: new Date('2024-08-10'),
-          visitCount: 3,
-          averageRating: 4.8,
-          popularTags: ['landmark', 'bridge', 'sunset', 'architecture'],
-          timeOfDay: { morning: 2, afternoon: 8, evening: 4, night: 1 },
-          seasons: { spring: 3, summer: 8, autumn: 2, winter: 2 }
-        }
-      },
-      {
-        id: 'loc-2',
-        name: 'Central Park',
-        coordinates: { latitude: 40.7829, longitude: -73.9654 },
-        address: {
-          city: 'New York',
-          state: 'NY',
-          country: 'USA',
-          formatted: 'Central Park, New York, NY, USA'
-        },
-        metadata: {
-          totalPhotos: 22,
-          firstVisit: new Date('2024-02-20'),
-          lastVisit: new Date('2024-08-08'),
-          visitCount: 5,
-          averageRating: 4.6,
-          popularTags: ['park', 'nature', 'recreation', 'urban'],
-          timeOfDay: { morning: 5, afternoon: 10, evening: 5, night: 2 },
-          seasons: { spring: 6, summer: 10, autumn: 4, winter: 2 }
-        }
-      },
-      {
-        id: 'loc-3',
-        name: 'Venice Beach',
-        coordinates: { latitude: 33.9850, longitude: -118.4695 },
-        address: {
-          city: 'Los Angeles',
-          state: 'CA',
-          country: 'USA',
-          formatted: 'Venice Beach, Los Angeles, CA, USA'
-        },
-        metadata: {
-          totalPhotos: 18,
-          firstVisit: new Date('2024-03-10'),
-          lastVisit: new Date('2024-08-05'),
-          visitCount: 4,
-          averageRating: 4.4,
-          popularTags: ['beach', 'ocean', 'sunset', 'recreation'],
-          timeOfDay: { morning: 3, afternoon: 12, evening: 3, night: 0 },
-          seasons: { spring: 4, summer: 10, autumn: 2, winter: 2 }
-        }
-      },
-      {
-        id: 'loc-4',
-        name: 'Millennium Park',
-        coordinates: { latitude: 41.8826, longitude: -87.6226 },
-        address: {
-          city: 'Chicago',
-          state: 'IL',
-          country: 'USA',
-          formatted: 'Millennium Park, Chicago, IL, USA'
-        },
-        metadata: {
-          totalPhotos: 12,
-          firstVisit: new Date('2024-04-05'),
-          lastVisit: new Date('2024-07-28'),
-          visitCount: 2,
-          averageRating: 4.2,
-          popularTags: ['park', 'sculpture', 'architecture', 'urban'],
-          timeOfDay: { morning: 2, afternoon: 8, evening: 2, night: 0 },
-          seasons: { spring: 4, summer: 6, autumn: 1, winter: 1 }
-        }
-      },
-      {
-        id: 'loc-5',
-        name: 'Space Needle',
-        coordinates: { latitude: 47.6205, longitude: -122.3493 },
-        address: {
-          city: 'Seattle',
-          state: 'WA',
-          country: 'USA',
-          formatted: 'Space Needle, Seattle, WA, USA'
-        },
-        metadata: {
-          totalPhotos: 9,
-          firstVisit: new Date('2024-05-12'),
-          lastVisit: new Date('2024-07-15'),
-          visitCount: 1,
-          averageRating: 4.7,
-          popularTags: ['landmark', 'tower', 'cityscape', 'architecture'],
-          timeOfDay: { morning: 1, afternoon: 5, evening: 3, night: 0 },
-          seasons: { spring: 2, summer: 5, autumn: 1, winter: 1 }
-        }
-      }
-    ]
-
-    const mockClusters: LocationCluster[] = [
-      {
-        id: 'cluster-1',
-        center: { latitude: 37.8199, longitude: -122.4783 },
-        radius: 0.01,
-        locations: [mockLocations[0]],
-        totalPhotos: 15,
-        dominantTags: ['landmark', 'bridge', 'sunset']
-      },
-      {
-        id: 'cluster-2',
-        center: { latitude: 40.7829, longitude: -73.9654 },
-        radius: 0.01,
-        locations: [mockLocations[1]],
-        totalPhotos: 22,
-        dominantTags: ['park', 'nature', 'recreation']
-      }
-    ]
-
-    setLocations(mockLocations)
-    setClusters(mockClusters)
-    
-    // Calculate stats
-    const totalPhotos = mockLocations.reduce((sum, loc) => sum + loc.metadata.totalPhotos, 0)
-    const averagePhotosPerLocation = totalPhotos / mockLocations.length
-    const mostVisitedLocation = mockLocations.reduce((max, loc) => 
-      loc.metadata.visitCount > max.metadata.visitCount ? loc : max
-    , mockLocations[0])
-    
-    // Analyze favorite season and time of day
-    const seasonCounts = { spring: 0, summer: 0, autumn: 0, winter: 0 }
-    const timeCounts = { morning: 0, afternoon: 0, evening: 0, night: 0 }
-    
-    for (const location of mockLocations) {
-      for (const [season, count] of Object.entries(location.metadata.seasons)) {
-        seasonCounts[season as keyof typeof seasonCounts] += count
-      }
-      for (const [time, count] of Object.entries(location.metadata.timeOfDay)) {
-        timeCounts[time as keyof typeof timeCounts] += count
-      }
-    }
-    
-    const favoriteSeason = Object.entries(seasonCounts).reduce((a, b) => 
-      seasonCounts[a[0] as keyof typeof seasonCounts] > seasonCounts[b[0] as keyof typeof seasonCounts] ? a : b
-    )[0]
-    
-    const favoriteTimeOfDay = Object.entries(timeCounts).reduce((a, b) => 
-      timeCounts[a[0] as keyof typeof timeCounts] > timeCounts[b[0] as keyof typeof timeCounts] ? a : b
-    )[0]
+    // Keep clean state - no fallback mock data for production
+    setLocations([])
+    setClusters([])
     
     setStats({
-      totalLocations: mockLocations.length,
-      totalPhotos,
-      averagePhotosPerLocation,
-      mostVisitedLocation,
-      favoriteSeason,
-      favoriteTimeOfDay
+      totalLocations: 0,
+      totalPhotos: 0,
+      averagePhotosPerLocation: 0,
+      mostVisitedLocation: null,
+      favoriteSeason: '',
+      favoriteTimeOfDay: ''
     })
     
     setIsLoading(false)
@@ -362,62 +208,10 @@ export default function PlacesPage() {
 
   const fetchLocationPhotos = async (locationId: string) => {
     try {
-      // In a real app, this would call an API endpoint like /api/places/{id}/photos
-      // For now, we'll use mock data
-      const mockPhotos: Photo[] = [
-        {
-          id: `photo-${locationId}-1`,
-          filename: `location-${locationId}-1.jpg`,
-          takenAt: '2024-01-15',
-          fileSize: 2048576,
-          width: 4000,
-          height: 3000,
-          rating: 5,
-          tags: [{ name: 'landscape' }, { name: 'travel' }],
-          thumbnailUrl: null,
-          previewUrl: null,
-          originalUrl: null,
-          albumIds: ['album-1', 'album-2'],
-          locationId: locationId,
-          personIds: ['person-1', 'person-2']
-        },
-        {
-          id: `photo-${locationId}-2`,
-          filename: `location-${locationId}-2.jpg`,
-          takenAt: '2024-01-20',
-          fileSize: 1843200,
-          width: 4000,
-          height: 3000,
-          rating: 4,
-          tags: [{ name: 'landscape' }, { name: 'travel' }],
-          thumbnailUrl: null,
-          previewUrl: null,
-          originalUrl: null,
-          albumIds: ['album-1'],
-          locationId: locationId,
-          personIds: ['person-1']
-        },
-        {
-          id: `photo-${locationId}-3`,
-          filename: `location-${locationId}-3.jpg`,
-          takenAt: '2024-01-25',
-          fileSize: 3145728,
-          width: 4000,
-          height: 3000,
-          rating: 5,
-          tags: [{ name: 'landscape' }, { name: 'travel' }],
-          thumbnailUrl: null,
-          previewUrl: null,
-          originalUrl: null,
-          albumIds: ['album-2'],
-          locationId: locationId,
-          personIds: ['person-2']
-        }
-      ]
-
+      // Clean state - no mock location photos for production
       setLocationPhotos(prev => ({
         ...prev,
-        [locationId]: mockPhotos
+        [locationId]: []
       }))
     } catch (error) {
       console.error('Error fetching location photos:', error)
@@ -590,14 +384,15 @@ export default function PlacesPage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Header */}
+        {/* Modern Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-              Places
+          <div className="space-y-2">
+            <h1 className="text-4xl md:text-5xl font-bold text-gradient pulse-glow">
+              🗺️ Places
             </h1>
-            <p className="text-gray-600 dark:text-gray-300">
-              Organize and explore photos by location
+            <div className="h-1 w-16 bg-gradient-primary rounded-full"></div>
+            <p className="text-lg text-muted-foreground mt-4">
+              GPS-powered photo locations ✨
             </p>
           </div>
           <div className="flex items-center space-x-3 mt-4 sm:mt-0">
@@ -961,24 +756,106 @@ export default function PlacesPage() {
           </div>
         )}
 
-        {/* Empty State */}
+        {/* Gen Z Empty State */}
         {viewMode !== 'map' && filteredLocations.length === 0 && (
-          <div className="text-center py-12">
-            <MapPin className="mx-auto h-12 w-12 text-gray-400" />
-            <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">
-              {searchQuery ? 'No locations found' : 'No locations added yet'}
-            </h3>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              {searchQuery ? 
-                'Try adjusting your search criteria.' : 
-                'Upload photos with GPS data or add locations manually to start organizing by place.'
-              }
-            </p>
-            {!searchQuery && (
-              <Button className="mt-4" onClick={() => setShowAddLocationModal(true)}>
-                <Plus className="h-4 w-4 mr-2" />
-                Add Location Manually
-              </Button>
+          <div className="text-center py-16 px-6 space-y-8">
+            {/* Animated background */}
+            <div className="relative">
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-primary opacity-10 rounded-full blur-3xl animate-pulse"></div>
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-secondary opacity-20 rounded-full blur-2xl animate-pulse delay-1000"></div>
+              
+              {/* Icon with glass effect */}
+              <div className="relative z-10 glass card-glow w-32 h-32 mx-auto rounded-3xl flex items-center justify-center mb-8">
+                <div className="p-6 bg-gradient-primary rounded-2xl">
+                  <MapPin className="h-12 w-12 text-white" />
+                </div>
+              </div>
+            </div>
+            
+            {/* Conditional content based on search */}
+            {searchQuery ? (
+              <div className="space-y-4">
+                <h3 className="text-3xl font-bold text-gradient">
+                  🔍 No places found
+                </h3>
+                <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+                  No locations match "{searchQuery}". Try a different search term or explore the map view.
+                </p>
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="glass neon-border px-6 py-3 rounded-2xl font-bold text-foreground hover-lift transition-all duration-300 group"
+                >
+                  <span className="flex items-center">
+                    <Search className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform duration-300" />
+                    Clear Search
+                  </span>
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-8">
+                {/* Empty state content */}
+                <div className="space-y-4">
+                  <h3 className="text-4xl font-bold text-gradient pulse-glow">
+                    🌍 Explore Your World
+                  </h3>
+                  <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    Upload photos with GPS data and watch your travel map come to life! ✨ 
+                    Discover patterns in your adventures and relive memories by location.
+                  </p>
+                  <div className="flex items-center justify-center space-x-2 mt-4">
+                    <div className="w-2 h-2 bg-gradient-primary rounded-full animate-pulse"></div>
+                    <span className="text-sm text-muted-foreground font-medium">Your journey awaits mapping! 🗺️</span>
+                    <div className="w-2 h-2 bg-gradient-primary rounded-full animate-pulse"></div>
+                  </div>
+                </div>
+                
+                {/* Action buttons */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
+                  <button
+                    onClick={() => setShowAddLocationModal(true)}
+                    className="btn-primary text-lg font-bold px-8 py-4 relative overflow-hidden group"
+                  >
+                    <span className="relative z-10 flex items-center">
+                      <Plus className="h-5 w-5 mr-2" />
+                      📍 Add Location
+                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                  </button>
+                  
+                  <button
+                    onClick={() => window.location.href = '/dashboard/import'}
+                    className="glass neon-border px-8 py-4 rounded-2xl font-bold text-foreground hover-lift transition-all duration-300 group"
+                  >
+                    <span className="flex items-center">
+                      <Camera className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform duration-300" />
+                      📷 Upload Photos
+                    </span>
+                  </button>
+                </div>
+                
+                {/* GPS features */}
+                <div className="glass rounded-3xl p-6 mt-12 max-w-2xl mx-auto">
+                  <h4 className="text-lg font-bold text-gradient mb-4">📍 Location Features</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted-foreground">
+                    <div className="flex items-start space-x-2">
+                      <span className="text-gradient font-bold">🗺️</span>
+                      <span>Interactive map view of all photo locations</span>
+                    </div>
+                    <div className="flex items-start space-x-2">
+                      <span className="text-gradient font-bold">📊</span>
+                      <span>Analytics on your travel patterns & favorites</span>
+                    </div>
+                    <div className="flex items-start space-x-2">
+                      <span className="text-gradient font-bold">🌆</span>
+                      <span>Automatic GPS extraction from photo metadata</span>
+                    </div>
+                    <div className="flex items-start space-x-2">
+                      <span className="text-gradient font-bold">🔍</span>
+                      <span>Search by city, country, or location name</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             )}
           </div>
         )}

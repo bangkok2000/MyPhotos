@@ -87,36 +87,8 @@ export default function AlbumsPage() {
         console.error('Error fetching albums:', error)
         setError('Failed to load albums. Using fallback data.')
         
-        // Fallback to mock data if API fails
-        setAlbums([
-          {
-            id: '1',
-            title: 'Nature Collection',
-            description: 'Beautiful landscapes and wildlife photos',
-            isPublic: 1,
-            photoCount: 24,
-            createdAt: '2024-01-15',
-            updatedAt: '2024-01-20'
-          },
-          {
-            id: '2',
-            title: 'City Life',
-            description: 'Urban photography and street scenes',
-            isPublic: 0,
-            photoCount: 18,
-            createdAt: '2024-01-10',
-            updatedAt: '2024-01-18'
-          },
-          {
-            id: '3',
-            title: 'Portraits',
-            description: 'Professional portrait photography',
-            isPublic: 0,
-            photoCount: 12,
-            createdAt: '2024-01-05',
-            updatedAt: '2024-01-15'
-          }
-        ])
+        // Keep clean state - no fallback mock data for production
+        setAlbums([])
       } finally {
         setLoading(false)
       }
@@ -144,40 +116,10 @@ export default function AlbumsPage() {
   // Fetch photos for a specific album
   const fetchAlbumPhotos = async (albumId: string) => {
     try {
-      // In a real app, this would call an API endpoint like /api/albums/{id}/photos
-      // For now, we'll use mock data
-      const mockPhotos: Photo[] = [
-        {
-          id: `photo-${albumId}-1`,
-          filename: `sample-${albumId}-1.jpg`,
-          takenAt: '2024-01-15',
-          fileSize: 2048576,
-          width: 4000,
-          height: 3000,
-          rating: 5,
-          tags: [{ name: 'sample' }],
-          thumbnailUrl: null,
-          previewUrl: null,
-          originalUrl: null
-        },
-        {
-          id: `photo-${albumId}-2`,
-          filename: `sample-${albumId}-2.jpg`,
-          takenAt: '2024-01-20',
-          fileSize: 1843200,
-          width: 4000,
-          height: 3000,
-          rating: 4,
-          tags: [{ name: 'sample' }],
-          thumbnailUrl: null,
-          previewUrl: null,
-          originalUrl: null
-        }
-      ]
-      
+      // Clean state - no mock album photos for production
       setAlbumPhotos(prev => ({
         ...prev,
-        [albumId]: mockPhotos
+        [albumId]: []
       }))
     } catch (error) {
       console.error('Error fetching album photos:', error)
@@ -256,14 +198,15 @@ export default function AlbumsPage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Header */}
+        {/* Modern Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-              Albums
+          <div className="space-y-2">
+            <h1 className="text-4xl md:text-5xl font-bold text-gradient pulse-glow">
+              📂 Albums
             </h1>
-            <p className="text-gray-600 dark:text-gray-300">
-              Organize your photos into beautiful collections
+            <div className="h-1 w-20 bg-gradient-primary rounded-full"></div>
+            <p className="text-lg text-muted-foreground mt-4">
+              Your organized photo collections ✨
             </p>
           </div>
           <div className="flex items-center space-x-3">
@@ -515,19 +458,83 @@ export default function AlbumsPage() {
           ))}
         </div>
 
-        {/* Empty State */}
+        {/* Gen Z Empty State */}
         {albums.length === 0 && (
-          <div className="text-center py-12">
-            <FolderOpen className="mx-auto h-12 w-12 text-gray-400" />
-            <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">No albums yet</h3>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              Get started by creating your first album.
-            </p>
-            <div className="mt-6">
-              <Button onClick={() => openModal('create')}>
-                <Plus className="h-4 w-4 mr-2" />
-                Create Album
-              </Button>
+          <div className="text-center py-16 px-6 space-y-8">
+            {/* Animated background */}
+            <div className="relative">
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-secondary opacity-10 rounded-full blur-3xl animate-pulse"></div>
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-accent opacity-20 rounded-full blur-2xl animate-pulse delay-1000"></div>
+              
+              {/* Icon with glass effect */}
+              <div className="relative z-10 glass card-glow w-32 h-32 mx-auto rounded-3xl flex items-center justify-center mb-8">
+                <div className="p-6 bg-gradient-secondary rounded-2xl">
+                  <FolderOpen className="h-12 w-12 text-white" />
+                </div>
+              </div>
+            </div>
+            
+            {/* Trendy heading */}
+            <div className="space-y-4">
+              <h3 className="text-4xl font-bold text-gradient pulse-glow">
+                🎨 Create Your First Collection
+              </h3>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                Albums are perfect for organizing your memories by theme, event, or mood! ✨ 
+                Start building your visual story today.
+              </p>
+              <div className="flex items-center justify-center space-x-2 mt-4">
+                <div className="w-2 h-2 bg-gradient-secondary rounded-full animate-pulse"></div>
+                <span className="text-sm text-muted-foreground font-medium">Let's get organized! 📂</span>
+                <div className="w-2 h-2 bg-gradient-secondary rounded-full animate-pulse"></div>
+              </div>
+            </div>
+            
+            {/* Action buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
+              <button
+                onClick={() => openModal('create')}
+                className="btn-secondary text-lg font-bold px-8 py-4 relative overflow-hidden group"
+              >
+                <span className="relative z-10 flex items-center">
+                  <Plus className="h-5 w-5 mr-2" />
+                  🎨 Create Album
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+              </button>
+              
+              <button
+                onClick={() => window.location.href = '/dashboard/library'}
+                className="glass neon-border px-8 py-4 rounded-2xl font-bold text-foreground hover-lift transition-all duration-300 group"
+              >
+                <span className="flex items-center">
+                  <Image className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform duration-300" />
+                  📸 Browse Photos
+                </span>
+              </button>
+            </div>
+            
+            {/* Organization tips */}
+            <div className="glass rounded-3xl p-6 mt-12 max-w-2xl mx-auto">
+              <h4 className="text-lg font-bold text-gradient mb-4">💡 Album Ideas</h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted-foreground">
+                <div className="flex items-start space-x-2">
+                  <span className="text-gradient font-bold">🌅</span>
+                  <span>Travel & Adventures - Document your journeys</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <span className="text-gradient font-bold">🎉</span>
+                  <span>Special Events - Birthdays, celebrations & more</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <span className="text-gradient font-bold">😍</span>
+                  <span>Favorites Collection - Your most loved shots</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <span className="text-gradient font-bold">📷</span>
+                  <span>Photography Projects - Themed photo series</span>
+                </div>
+              </div>
             </div>
           </div>
         )}

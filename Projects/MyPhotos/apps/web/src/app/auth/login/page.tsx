@@ -41,70 +41,97 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 px-4">
-      <div className="max-w-md w-full space-y-8">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
-            MyPhotos
-          </h1>
-          <p className="text-gray-600 dark:text-gray-300">
-            Sign in to your account
+    <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
+      {/* Epic background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted"></div>
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-primary opacity-20 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-gradient-secondary opacity-20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-accent opacity-10 rounded-full blur-3xl animate-pulse delay-500"></div>
+
+      <div className="max-w-md w-full space-y-8 relative z-10">
+        <div className="text-center space-y-4 stagger-animation">
+          <div className="space-y-2">
+            <h1 className="text-5xl md:text-6xl font-bold text-gradient pulse-glow">
+              ✨ MyPhotos
+            </h1>
+            <div className="h-1 w-24 mx-auto bg-gradient-primary rounded-full"></div>
+          </div>
+          <p className="text-xl text-muted-foreground">
+            Welcome back, creator! 📸
           </p>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 py-8 px-6 shadow-xl rounded-lg border border-gray-200 dark:border-gray-700">
-          <form className="space-y-6" onSubmit={handleSubmit}>
+        <div className="glass neon-border p-8 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-primary opacity-5 rounded-full blur-2xl"></div>
+          
+          <form className="space-y-6 relative z-10" onSubmit={handleSubmit}>
             {error && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 px-4 py-3 rounded-md text-sm">
-                {error}
+              <div className="glass border-red-500/50 bg-red-500/10 text-red-400 px-6 py-4 rounded-2xl text-sm font-medium flex items-center space-x-3">
+                <span>⚠️</span>
+                <span>{error}</span>
               </div>
             )}
 
-            <div>
-              <label htmlFor="username" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Username
+            <div className="space-y-2">
+              <label htmlFor="username" className="block text-sm font-semibold text-foreground uppercase tracking-wider">
+                ✨ Username
               </label>
-              <input
-                id="username"
-                name="username"
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-                placeholder="Enter your username"
-              />
+              <div className="relative">
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  required
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="w-full px-6 py-4 glass rounded-2xl placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-foreground font-medium transition-all duration-300 hover:shadow-lg"
+                  placeholder="Enter your creative username ✨"
+                />
+                <div className="absolute inset-0 rounded-2xl bg-gradient-primary opacity-0 hover:opacity-5 transition-opacity duration-300 pointer-events-none"></div>
+              </div>
             </div>
 
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Password
+            <div className="space-y-2">
+              <label htmlFor="password" className="block text-sm font-semibold text-foreground uppercase tracking-wider">
+                🔒 Password
               </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-                placeholder="Enter your password"
-              />
+              <div className="relative">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full px-6 py-4 glass rounded-2xl placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-foreground font-medium transition-all duration-300 hover:shadow-lg"
+                  placeholder="Your secret key 🗝️"
+                />
+                <div className="absolute inset-0 rounded-2xl bg-gradient-primary opacity-0 hover:opacity-5 transition-opacity duration-300 pointer-events-none"></div>
+              </div>
             </div>
 
             <button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium py-2 px-4 rounded-md transition-colors disabled:cursor-not-allowed"
+              className="w-full btn-primary text-lg font-bold py-4 relative overflow-hidden group"
               disabled={isLoading}
             >
-              {isLoading ? 'Signing in...' : 'Sign in'}
+              <span className="relative z-10">
+                {isLoading ? '🚀 Launching...' : '✨ Let\'s Go!'}
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
             </button>
           </form>
 
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              Demo credentials: admin / admin123
+          <div className="mt-8 text-center space-y-3">
+            <div className="w-12 h-px bg-gradient-primary mx-auto"></div>
+            <p className="text-sm text-muted-foreground font-medium">
+              🎮 Demo credentials: <span className="text-gradient font-bold">admin</span> / <span className="text-gradient font-bold">admin123</span>
             </p>
+            <div className="flex items-center justify-center space-x-2">
+              <div className="w-1 h-1 bg-gradient-primary rounded-full animate-pulse"></div>
+              <span className="text-xs text-muted-foreground">Ready to create magic?</span>
+              <div className="w-1 h-1 bg-gradient-primary rounded-full animate-pulse"></div>
+            </div>
           </div>
         </div>
 

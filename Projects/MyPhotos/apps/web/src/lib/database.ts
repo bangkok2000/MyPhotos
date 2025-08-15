@@ -24,147 +24,29 @@ const mockUsers = [
   {
     id: 'admin-1',
     username: 'admin',
-    passwordHash: '$2b$10$8KGG9jrncKUCiuNCo77khe3n/wcoDUDpJ80B2BqyAsgLJDJ7Pr/su', // 'admin123'
+    passwordHash: process.env.ADMIN_PASSWORD_HASH || '', // Set via environment variable
     isAdmin: 1,
+    role: 'admin',
     preferences: '{}',
     createdAt: '2024-01-01T00:00:00Z',
     updatedAt: '2024-01-01T00:00:00Z'
   }
 ]
 
-const mockPhotos = [
-  {
-    id: 'photo-1',
-    hash: 'hash-1',
-    filename: 'nature-1.jpg',
-    takenAt: '2024-01-15T00:00:00Z',
-    importedAt: '2024-01-15T00:00:00Z',
-    fileSize: 2048576,
-    mimeType: 'image/jpeg',
-    width: 4000,
-    height: 3000,
-    exif: '{"Make": "Canon", "Model": "EOS R5"}',
-    latitude: null as number | null,
-    longitude: null as number | null,
-    rating: 5,
-    flags: '{}',
-    userId: 'admin-1',
-    createdAt: '2024-01-15T00:00:00Z',
-    updatedAt: '2024-01-15T00:00:00Z',
-    tags: [{ name: 'nature' }, { name: 'landscape' }, { name: 'mountains' }]
-  },
-  {
-    id: 'photo-2',
-    hash: 'hash-2',
-    filename: 'city-1.jpg',
-    takenAt: '2024-01-20T00:00:00Z',
-    importedAt: '2024-01-20T00:00:00Z',
-    fileSize: 1843200,
-    mimeType: 'image/jpeg',
-    width: 4000,
-    height: 3000,
-    exif: '{"Make": "Sony", "Model": "A7R IV"}',
-    latitude: null as number | null,
-    longitude: null as number | null,
-    rating: 4,
-    flags: '{}',
-    userId: 'admin-1',
-    createdAt: '2024-01-20T00:00:00Z',
-    updatedAt: '2024-01-20T00:00:00Z',
-    tags: [{ name: 'city' }, { name: 'urban' }, { name: 'architecture' }]
-  },
-  {
-    id: 'photo-3',
-    hash: 'hash-3',
-    filename: 'portrait-1.jpg',
-    takenAt: '2024-01-25T00:00:00Z',
-    importedAt: '2024-01-25T00:00:00Z',
-    fileSize: 3145728,
-    mimeType: 'image/jpeg',
-    width: 4000,
-    height: 3000,
-    exif: '{"Make": "Nikon", "Model": "Z9"}',
-    latitude: null as number | null,
-    longitude: null as number | null,
-    rating: 5,
-    flags: '{}',
-    userId: 'admin-1',
-    createdAt: '2024-01-25T00:00:00Z',
-    updatedAt: '2024-01-25T00:00:00Z',
-    tags: [{ name: 'portrait' }, { name: 'people' }, { name: 'studio' }]
-  }
-]
+// Empty photos array for clean production state
+const mockPhotos: any[] = []
 
-const mockAlbums = [
-  {
-    id: 'album-1',
-    title: 'Nature Collection',
-    description: 'Beautiful landscapes and wildlife photos',
-    isPublic: 1,
-    smartRules: '{}',
-    userId: 'admin-1',
-    createdAt: '2024-01-15T00:00:00Z',
-    updatedAt: '2024-01-20T00:00:00Z',
-    photoCount: 24
-  },
-  {
-    id: 'album-2',
-    title: 'City Life',
-    description: 'Urban photography and street scenes',
-    isPublic: 0,
-    smartRules: '{}',
-    userId: 'admin-1',
-    createdAt: '2024-01-10T00:00:00Z',
-    updatedAt: '2024-01-18T00:00:00Z',
-    photoCount: 18
-  },
-  {
-    id: 'album-3',
-    title: 'Portraits',
-    description: 'Professional portrait photography',
-    isPublic: 0,
-    smartRules: '{}',
-    userId: 'admin-1',
-    createdAt: '2024-01-05T00:00:00Z',
-    updatedAt: '2024-01-15T00:00:00Z',
-    photoCount: 12
-  }
-]
+// Empty albums array for clean production state
+const mockAlbums: any[] = []
 
-const mockTags = [
-  {
-    id: 'tag-1',
-    name: 'nature',
-    color: '#10B981',
-    userId: 'admin-1',
-    createdAt: '2024-01-01T00:00:00Z',
-    photoCount: 24
-  },
-  {
-    id: 'tag-2',
-    name: 'landscape',
-    color: '#3B82F6',
-    userId: 'admin-1',
-    createdAt: '2024-01-01T00:00:00Z',
-    photoCount: 18
-  },
-  {
-    id: 'tag-3',
-    name: 'city',
-    color: '#8B5CF6',
-    userId: 'admin-1',
-    createdAt: '2024-01-01T00:00:00Z',
-    photoCount: 12
-  },
-  {
-    id: 'tag-4',
-    name: 'portrait',
-    color: '#EF4444',
-    userId: 'admin-1',
-    createdAt: '2024-01-01T00:00:00Z',
-    photoCount: 8
-  }
-]
+// Empty tags array for clean production state
+const mockTags: any[] = []
+
+// Empty people array for clean production state
+const mockPeople: any[] = []
+
+// Empty places array for clean production state
+const mockPlaces: any[] = []
 
 // Database helper functions
 export const db = {
@@ -509,6 +391,61 @@ export const db = {
         storageUsed: '0 B',
         storageTotal: '100 GB'
       }
+    }
+  },
+
+  // Photo relationship methods
+  async linkPhotoToAlbum(photoId: string, albumId: string) {
+    try {
+      await initializeDatabase()
+      
+      if (useMockData) {
+        // In mock mode, we don't maintain actual relationships
+        console.log(`Linked photo ${photoId} to album ${albumId}`)
+        return true
+      } else {
+        // Use SQLite
+        return sqliteDb.linkPhotoToAlbum(photoId, albumId)
+      }
+    } catch (error) {
+      console.error('Database error linking photo to album:', error)
+      return false
+    }
+  },
+
+  async linkPhotoToPerson(photoId: string, personId: string) {
+    try {
+      await initializeDatabase()
+      
+      if (useMockData) {
+        // In mock mode, we don't maintain actual relationships
+        console.log(`Linked photo ${photoId} to person ${personId}`)
+        return true
+      } else {
+        // Use SQLite
+        return sqliteDb.linkPhotoToPerson(photoId, personId)
+      }
+    } catch (error) {
+      console.error('Database error linking photo to person:', error)
+      return false
+    }
+  },
+
+  async linkPhotoToPlace(photoId: string, placeId: string) {
+    try {
+      await initializeDatabase()
+      
+      if (useMockData) {
+        // In mock mode, we don't maintain actual relationships
+        console.log(`Linked photo ${photoId} to place ${placeId}`)
+        return true
+      } else {
+        // Use SQLite
+        return sqliteDb.linkPhotoToPlace(photoId, placeId)
+      }
+    } catch (error) {
+      console.error('Database error linking photo to place:', error)
+      return false
     }
   }
 }

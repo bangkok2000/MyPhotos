@@ -10,6 +10,7 @@ declare module "next-auth" {
       id: string
       username: string
       isAdmin: boolean
+      role: 'admin' | 'user' | 'moderator'
       preferences: any
     }
   }
@@ -18,6 +19,7 @@ declare module "next-auth" {
     id: string
     username: string
     isAdmin: boolean
+    role: 'admin' | 'user' | 'moderator'
     preferences: any
   }
 }
@@ -27,6 +29,7 @@ declare module "next-auth/jwt" {
     id: string
     username: string
     isAdmin: boolean
+    role: 'admin' | 'user' | 'moderator'
     preferences: any
   }
 }
@@ -64,6 +67,7 @@ export const authOptions: NextAuthOptions = {
             id: user.id,
             username: user.username,
             isAdmin: Boolean(user.isAdmin),
+            role: (user as any).role || (user.isAdmin ? 'admin' : 'user'),
             preferences: user.preferences
           }
         } catch (error) {
@@ -86,6 +90,7 @@ export const authOptions: NextAuthOptions = {
         token.id = user.id
         token.username = user.username
         token.isAdmin = user.isAdmin
+        token.role = user.role
         token.preferences = user.preferences
       }
       return token
@@ -95,6 +100,7 @@ export const authOptions: NextAuthOptions = {
         session.user.id = token.id
         session.user.username = token.username
         session.user.isAdmin = token.isAdmin
+        session.user.role = token.role
         session.user.preferences = token.preferences
       }
       return session

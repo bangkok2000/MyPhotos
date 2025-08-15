@@ -408,81 +408,11 @@ export default function SharePage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [filterAccess, setFilterAccess] = useState<string>('all')
 
-  // Mock data for demonstration
+  // Clean state - load from API in production
   useEffect(() => {
-    setShareLinks([
-      {
-        id: '1',
-        title: 'Family Vacation Photos',
-        description: 'Photos from our summer trip to Hawaii',
-        url: 'https://myphotos.app/share/family-vacation-2024',
-        accessLevel: 'restricted',
-        permissions: {
-          view: true,
-          download: false,
-          comment: true,
-          share: false
-        },
-        expiresAt: '2024-12-31',
-        createdAt: '2024-08-01',
-        views: 45,
-        isActive: true
-      },
-      {
-        id: '2',
-        title: 'Wedding Collection',
-        description: 'Our special day captured in photos',
-        url: 'https://myphotos.app/share/wedding-2024',
-        accessLevel: 'public',
-        permissions: {
-          view: true,
-          download: true,
-          comment: true,
-          share: true
-        },
-        createdAt: '2024-07-15',
-        views: 156,
-        isActive: true
-      },
-      {
-        id: '3',
-        title: 'Work Project Photos',
-        description: 'Documentation photos for client project',
-        url: 'https://myphotos.app/share/work-project-2024',
-        accessLevel: 'private',
-        permissions: {
-          view: true,
-          download: false,
-          comment: false,
-          share: false
-        },
-        expiresAt: '2024-09-30',
-        createdAt: '2024-08-05',
-        views: 12,
-        isActive: true
-      }
-    ])
-
-    setComments([
-      {
-        id: '1',
-        photoId: 'photo1',
-        userId: 'user1',
-        userName: 'Sarah Johnson',
-        content: 'Beautiful sunset! Where was this taken?',
-        createdAt: '2024-08-10T14:30:00Z',
-        isEdited: false
-      },
-      {
-        id: '2',
-        photoId: 'photo1',
-        userId: 'user2',
-        userName: 'Mike Chen',
-        content: 'Thanks for sharing these amazing photos!',
-        createdAt: '2024-08-10T15:45:00Z',
-        isEdited: false
-      }
-    ])
+    // Keep clean state - no mock data for production
+    setShareLinks([])
+    setComments([])
   }, [])
 
   const createShareLink = async (formData: any) => {
@@ -587,14 +517,15 @@ export default function SharePage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Header */}
+        {/* Modern Header */}
         <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-              Share & Collaborate
+          <div className="space-y-2">
+            <h1 className="text-4xl md:text-5xl font-bold text-gradient pulse-glow">
+              🤝 Share
             </h1>
-            <p className="text-gray-600 dark:text-gray-300">
-              Share photos securely and collaborate with others
+            <div className="h-1 w-14 bg-gradient-primary rounded-full"></div>
+            <p className="text-lg text-muted-foreground mt-4">
+              Secure collaboration & sharing ✨
             </p>
           </div>
           <Button onClick={() => setShowCreateForm(true)}>
@@ -697,132 +628,215 @@ export default function SharePage() {
             Share Links ({filteredLinks.length})
           </h2>
           
-          {filteredLinks.map((link) => (
-            <div key={link.id} className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center space-x-3 mb-2">
-                    <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-                      {link.title}
-                    </h3>
-                    <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${getAccessLevelColor(link.accessLevel)}`}>
-                      {getAccessLevelIcon(link.accessLevel)}
-                      <span className="ml-1 capitalize">{link.accessLevel}</span>
-                    </span>
-                    {link.expiresAt && (
-                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200">
-                        <Calendar className="h-3 w-3 mr-1" />
-                        Expires {new Date(link.expiresAt).toLocaleDateString()}
+          {filteredLinks.length > 0 ? (
+            filteredLinks.map((link) => (
+              <div key={link.id} className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <div className="flex items-center space-x-3 mb-2">
+                      <h3 className="text-lg font-medium text-gray-900 dark:text-white">
+                        {link.title}
+                      </h3>
+                      <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${getAccessLevelColor(link.accessLevel)}`}>
+                        {getAccessLevelIcon(link.accessLevel)}
+                        <span className="ml-1 capitalize">{link.accessLevel}</span>
                       </span>
-                    )}
+                      {link.expiresAt && (
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200">
+                          <Calendar className="h-3 w-3 mr-1" />
+                          Expires {new Date(link.expiresAt).toLocaleDateString()}
+                        </span>
+                      )}
+                    </div>
+                    
+                    <p className="text-gray-600 dark:text-gray-400 mb-3">
+                      {link.description}
+                    </p>
+                    
+                    <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
+                      <span>Created {new Date(link.createdAt).toLocaleDateString()}</span>
+                      <span>•</span>
+                      <span>{link.views} views</span>
+                      <span>•</span>
+                      <span className="flex items-center space-x-1">
+                        {link.permissions.view && <Eye className="h-3 w-3" />}
+                        {link.permissions.download && <span>⬇</span>}
+                        {link.permissions.comment && <MessageSquare className="h-3 w-3" />}
+                        {link.permissions.share && <Share2 className="h-3 w-3" />}
+                      </span>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2">
+                      <input
+                        type="text"
+                        value={link.url}
+                        readOnly
+                        className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white"
+                      />
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => copyToClipboard(link.url)}
+                      >
+                        <Copy className="h-4 w-4 mr-1" />
+                        Copy
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => window.open(link.url, '_blank')}
+                      >
+                        <Link className="h-4 w-4 mr-1" />
+                        Open
+                      </Button>
+                    </div>
                   </div>
                   
-                  <p className="text-gray-600 dark:text-gray-400 mb-3">
-                    {link.description}
-                  </p>
-                  
-                  <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
-                    <span>Created {new Date(link.createdAt).toLocaleDateString()}</span>
-                    <span>•</span>
-                    <span>{link.views} views</span>
-                    <span>•</span>
-                    <span className="flex items-center space-x-1">
-                      {link.permissions.view && <Eye className="h-3 w-3" />}
-                      {link.permissions.download && <span>⬇</span>}
-                      {link.permissions.comment && <MessageSquare className="h-3 w-3" />}
-                      {link.permissions.share && <Share2 className="h-3 w-3" />}
-                    </span>
-                  </div>
-                  
-                  <div className="flex items-center space-x-2">
-                    <input
-                      type="text"
-                      value={link.url}
-                      readOnly
-                      className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white"
-                    />
+                  <div className="flex items-center space-x-2 ml-4">
                     <Button
-                      variant="outline"
+                      variant={link.isActive ? "outline" : "default"}
                       size="sm"
-                      onClick={() => copyToClipboard(link.url)}
+                      onClick={() => toggleLinkStatus(link.id)}
                     >
-                      <Copy className="h-4 w-4 mr-1" />
-                      Copy
+                      {link.isActive ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => window.open(link.url, '_blank')}
+                      onClick={() => setSelectedLink(link)}
                     >
-                      <Link className="h-4 w-4 mr-1" />
-                      Open
+                      <Settings className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => deleteLink(link.id)}
+                      className="text-red-600 hover:text-red-700"
+                    >
+                      <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
                 </div>
+              </div>
+            ))
+          ) : (
+            /* Gen Z Empty State */
+            <div className="text-center py-16 px-6 space-y-8">
+              {/* Animated background */}
+              <div className="relative">
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-accent opacity-10 rounded-full blur-3xl animate-pulse"></div>
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-primary opacity-20 rounded-full blur-2xl animate-pulse delay-1000"></div>
                 
-                <div className="flex items-center space-x-2 ml-4">
-                  <Button
-                    variant={link.isActive ? "outline" : "default"}
-                    size="sm"
-                    onClick={() => toggleLinkStatus(link.id)}
-                  >
-                    {link.isActive ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSelectedLink(link)}
-                  >
-                    <Settings className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => deleteLink(link.id)}
-                    className="text-red-600 hover:text-red-700"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                {/* Icon with glass effect */}
+                <div className="relative z-10 glass card-glow w-32 h-32 mx-auto rounded-3xl flex items-center justify-center mb-8">
+                  <div className="p-6 bg-gradient-accent rounded-2xl">
+                    <Share2 className="h-12 w-12 text-white" />
+                  </div>
+                </div>
+              </div>
+              
+              {/* Content */}
+              <div className="space-y-4">
+                <h3 className="text-4xl font-bold text-gradient pulse-glow">
+                  🌟 Start Sharing Magic
+                </h3>
+                <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                  Create secure share links and collaborate with friends, family, or clients! ✨ 
+                  Control permissions, set expiration dates, and track engagement.
+                </p>
+                <div className="flex items-center justify-center space-x-2 mt-4">
+                  <div className="w-2 h-2 bg-gradient-accent rounded-full animate-pulse"></div>
+                  <span className="text-sm text-muted-foreground font-medium">Ready to connect the world! 🔗</span>
+                  <div className="w-2 h-2 bg-gradient-accent rounded-full animate-pulse"></div>
+                </div>
+              </div>
+              
+              {/* Action buttons */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
+                <button
+                  onClick={() => setShowCreateForm(true)}
+                  className="btn-accent text-lg font-bold px-8 py-4 relative overflow-hidden group"
+                >
+                  <span className="relative z-10 flex items-center">
+                    <Plus className="h-5 w-5 mr-2" />
+                    🔗 Create Share Link
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                </button>
+                
+                <button
+                  onClick={() => window.location.href = '/dashboard/library'}
+                  className="glass neon-border px-8 py-4 rounded-2xl font-bold text-foreground hover-lift transition-all duration-300 group"
+                >
+                  <span className="flex items-center">
+                    <Eye className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform duration-300" />
+                    📂 Browse Photos
+                  </span>
+                </button>
+              </div>
+              
+              {/* Sharing features */}
+              <div className="glass rounded-3xl p-6 mt-12 max-w-2xl mx-auto">
+                <h4 className="text-lg font-bold text-gradient mb-4">🚀 Sharing Features</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted-foreground">
+                  <div className="flex items-start space-x-2">
+                    <span className="text-gradient font-bold">🔒</span>
+                    <span>Secure links with password protection</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <span className="text-gradient font-bold">⏰</span>
+                    <span>Set expiration dates for temporary access</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <span className="text-gradient font-bold">👥</span>
+                    <span>Collaborate with comments & feedback</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <span className="text-gradient font-bold">📊</span>
+                    <span>Track views and engagement analytics</span>
+                  </div>
                 </div>
               </div>
             </div>
-          ))}
+          )}
         </div>
 
         {/* Recent Comments */}
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-            Recent Comments
-          </h2>
-          
-          <div className="space-y-4">
-            {comments.map((comment) => (
-              <div key={comment.id} className="flex items-start space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-                  <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
-                    {comment.userName.charAt(0)}
-                  </span>
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center space-x-2 mb-1">
-                    <span className="font-medium text-gray-900 dark:text-white">
-                      {comment.userName}
+        {comments.length > 0 && (
+          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              Recent Comments
+            </h2>
+            
+            <div className="space-y-4">
+              {comments.map((comment) => (
+                <div key={comment.id} className="flex items-start space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                  <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                    <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                      {comment.userName.charAt(0)}
                     </span>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
-                      {new Date(comment.createdAt).toLocaleDateString()}
-                    </span>
-                    {comment.isEdited && (
-                      <span className="text-xs text-gray-500 dark:text-gray-400">(edited)</span>
-                    )}
                   </div>
-                  <p className="text-gray-700 dark:text-gray-300">
-                    {comment.content}
-                  </p>
+                  <div className="flex-1">
+                    <div className="flex items-center space-x-2 mb-1">
+                      <span className="font-medium text-gray-900 dark:text-white">
+                        {comment.userName}
+                      </span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">
+                        {new Date(comment.createdAt).toLocaleDateString()}
+                      </span>
+                      {comment.isEdited && (
+                        <span className="text-xs text-gray-500 dark:text-gray-400">(edited)</span>
+                      )}
+                    </div>
+                    <p className="text-gray-700 dark:text-gray-300">
+                      {comment.content}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Create Share Link Modal */}
         {showCreateForm && (

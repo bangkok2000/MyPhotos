@@ -26,39 +26,8 @@ export async function GET(request: NextRequest) {
     // For now, we'll return mock data based on photos with people tags
     const photos = await db.findPhotosByUserId(session.user.id)
     
-    // Mock people data - in a real app, this would come from face detection
-    const mockPeople: Person[] = [
-      {
-        id: 'person-1',
-        name: 'John Doe',
-        photoCount: Math.floor(photos.length * 0.3),
-        lastSeen: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-        confidence: 0.95,
-        isConfirmed: true,
-        thumbnailUrl: undefined,
-        createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
-      },
-      {
-        id: 'person-2',
-        name: 'Jane Smith',
-        photoCount: Math.floor(photos.length * 0.25),
-        lastSeen: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-        confidence: 0.88,
-        isConfirmed: true,
-        thumbnailUrl: undefined,
-        createdAt: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString()
-      },
-      {
-        id: 'person-3',
-        name: 'Unknown Person',
-        photoCount: Math.floor(photos.length * 0.15),
-        lastSeen: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-        confidence: 0.72,
-        isConfirmed: false,
-        thumbnailUrl: undefined,
-        createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString()
-      }
-    ]
+    // Clean state - no mock people data for production
+    const mockPeople: Person[] = []
 
     return NextResponse.json({
       people: mockPeople,

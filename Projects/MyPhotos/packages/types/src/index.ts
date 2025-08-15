@@ -4,6 +4,7 @@ export interface User {
   username: string;
   emailHash?: string;
   isAdmin: boolean;
+  role: 'admin' | 'user' | 'moderator';
   preferences: UserPreferences;
   createdAt: Date;
   updatedAt: Date;
